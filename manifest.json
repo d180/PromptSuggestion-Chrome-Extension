@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Smart Dislike for ChatGPT",
+  "version": "0.1.0",
+  "description": "Suggests better follow-up prompts when you dislike a ChatGPT answer.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "http://localhost:3333/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
